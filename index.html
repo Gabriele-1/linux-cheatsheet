@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description"
+    content="Linux commands cheat sheet: package management, processes, files, permissions, networking and power-user tools — with copyable snippets and real terminal output examples." />
+  <meta name="keywords"
+    content="linux, comandi linux, cheat sheet, apt, dpkg, kill, pkill, systemctl, curl, man, du, ubuntu, debian" />
+  <meta name="theme-color" content="#6d4aff" />
+
+  <title>Linux Commands — gabrielB</title>
+
+  <script src="assets/js/color-modes.js"></script>
+  <link href="assets/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="assets/dist/css/style.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet" />
+
+
+</head>
+
+<body>
+
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-inner">
+      <code class="code-heading code-heading-lg">gabrielB@codes:~$ cat ./linux-commands.md</code>
+      <h1>Linux Commands</h1>
+      <p class="hero-sub">
+        A practical cheat sheet: package management, processes, files, permissions, networking and power-user tools
+      </p>
+      <p class="trust-line">Linux · Debian/Ubuntu · Terminal</p>
+    </div>
+  </header>
+
+  <!-- Quick nav: same-page links to each section -->
+  <nav class="toc-nav" aria-label="Indice della pagina">
+    <div class="container toc-links">
+      <a href="#package-management">Package Management</a>
+      <a href="#processes">Processes</a>
+      <a href="#files-navigation">Files &amp; Navigation</a>
+      <a href="#viewing-text">Text</a>
+      <a href="#permissions">Permissions</a>
+      <a href="#system-info">System &amp; Disk</a>
+      <a href="#networking">Networking</a>
+      <a href="#misc">Misc / Power User</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container">
+
+      <!-- ==================== PACKAGE MANAGEMENT ==================== -->
+      <section id="package-management" class="section">
+        <h2 class="section-title"><code>Package Management (Debian/Ubuntu)</code></h2>
+        <p class="section-sub">apt is the high-level tool: it resolves dependencies. dpkg is the low-level engine behind
+          it.</p>
+
+        <div class="cmd-block">
+          <div class="cmd-name">sudo apt update</div>
+          <p class="cmd-desc">Refresh the list of available packages (doesn't install anything)</p>
+          <div class="snippet">
+            <code>sudo apt update</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">sudo apt upgrade</div>
+          <p class="cmd-desc">Install newer versions of installed packages</p>
+          <div class="snippet">
+            <code>sudo apt upgrade</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">sudo apt full-upgrade</div>
+          <p class="cmd-desc">Upgrade even if it requires removing/conflicting packages</p>
+          <div class="snippet">
+            <code>sudo apt full-upgrade</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">sudo apt autoremove</div>
+          <p class="cmd-desc">Remove packages that were auto-installed as dependencies and are no longer needed</p>
+          <div class="snippet">
+            <code>sudo apt autoremove</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">sudo apt install &lt;package&gt;</div>
+          <p class="cmd-desc">Install a package</p>
+          <div class="snippet">
+            <code>sudo apt install htop</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+          <div class="terminal">
+            <div class="terminal-bar"><span class="dot red"></span><span class="dot yellow"></span><span
+                class="dot green"></span><span class="terminal-title">bash — user@debian</span></div>
+            <pre><span class="prompt">user@debian:~$</span> sudo apt install htop
+<span class="dim">Reading package lists... Done
+Building dependency tree... Done
+The following NEW packages will be installed:
+  htop
+0 upgraded, 1 newly installed, 0 to remove.</span>
+Get:1 http://deb.debian.org/debian bookworm/main amd64 htop amd64 3.2.2-1 [184 kB]
+Fetched 184 kB in 1s (152 kB/s)
+Selecting previously unselected package htop.
+Unpacking htop (3.2.2-1) ...
+Setting up htop (3.2.2-1) ...
+Processing triggers for man-db (2.11.2-2) ...</pre>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">sudo apt remove &lt;package&gt;</div>
+          <p class="cmd-desc">Uninstall a package (keeps config files)</p>
+          <div class="snippet">
+            <code>sudo apt remove htop</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+          <div class="terminal">
+            <div class="terminal-bar"><span class="dot red"></span><span class="dot yellow"></span><span
+                class="dot green"></span><span class="terminal-title">bash — user@debian</span></div>
+            <pre><span class="prompt">user@debian:~$</span> sudo apt remove htop
+<span class="dim">Reading package lists... Done
+The following packages will be REMOVED:
+  htop
+0 upgraded, 0 newly installed, 1 to remove.</span>
+Removing htop (3.2.2-1) ...
+Processing triggers for man-db (2.11.2-2) ...
+<span class="dim"># Config files in /etc are still on disk.</span></pre>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">sudo apt purge &lt;package&gt;</div>
+          <p class="cmd-desc">Uninstall and delete config files too</p>
+          <div class="snippet">
+            <code>sudo apt purge htop</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+          <div class="terminal">
+            <div class="terminal-bar"><span class="dot red"></span><span class="dot yellow"></span><span
+                class="dot green"></span><span class="terminal-title">bash — user@debian</span></div>
+            <pre><span class="prompt">user@debian:~$</span> sudo apt purge htop
+<span class="dim">Reading package lists... Done
+The following packages will be REMOVED:
+  htop*
+0 upgraded, 0 newly installed, 1 to remove.</span>
+Removing htop (3.2.2-1) ...
+Purging configuration files for htop (3.2.2-1) ...
+Processing triggers for man-db (2.11.2-2) ...</pre>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">sudo dpkg -i file.deb</div>
+          <p class="cmd-desc">Install a local .deb file directly (low-level; use apt when possible, since it resolves
+            dependencies)</p>
+          <div class="snippet">
+            <code>sudo dpkg -i ./google-chrome-stable_current_amd64.deb</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+          <div class="terminal">
+            <div class="terminal-bar"><span class="dot red"></span><span class="dot yellow"></span><span
+                class="dot green"></span><span class="terminal-title">bash — user@debian</span></div>
+            <pre><span class="prompt">user@debian:~$</span> sudo dpkg -i ./google-chrome-stable_current_amd64.deb
+Selecting previously unselected package google-chrome-stable.
+Unpacking google-chrome-stable (131.0.6778.108-1) ...
+dpkg: dependency problems prevent configuration of google-chrome-stable:
+ google-chrome-stable depends on libxss1; however:
+  Package libxss1 is not installed.
+
+<span class="err">dpkg: error processing package google-chrome-stable (--install):
+ dependency problems - leaving unconfigured
+Errors were encountered while processing:
+ google-chrome-stable</span>
+<span class="dim"># Fix missing dependencies:</span>
+<span class="prompt">user@debian:~$</span> sudo apt --fix-broken install</pre>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">dpkg -l</div>
+          <p class="cmd-desc">List installed packages</p>
+          <div class="snippet">
+            <code>dpkg -l</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PROCESSES ==================== -->
+      <section id="processes" class="section">
+        <h2 class="section-title"><code>Processes</code></h2>
+        <p class="section-sub">See what is running, and shut it down politely — or forcefully.</p>
+
+        <div class="cmd-block">
+          <div class="cmd-name">ps aux</div>
+          <p class="cmd-desc">List running processes</p>
+          <div class="snippet">
+            <code>ps aux</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">top / htop</div>
+          <p class="cmd-desc">Live view of processes and resource usage</p>
+          <div class="snippet">
+            <code>htop</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">pkill &lt;name&gt;</div>
+          <p class="cmd-desc">Kill processes by name (e.g. pkill firefox)</p>
+          <div class="snippet">
+            <code>pkill firefox</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+          <div class="terminal">
+            <div class="terminal-bar"><span class="dot red"></span><span class="dot yellow"></span><span
+                class="dot green"></span><span class="terminal-title">bash — user@debian</span></div>
+            <pre><span class="prompt">user@debian:~$</span> pkill firefox
+<span class="prompt">user@debian:~$</span> pgrep -l firefox
+<span class="dim">(no output — process terminated)</span>
+<span class="prompt">user@debian:~$</span> echo $?
+1</pre>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">kill &lt;PID&gt;</div>
+          <p class="cmd-desc">Send a signal to a specific process ID (default terminates politely)</p>
+          <div class="snippet">
+            <code>kill 4821</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+          <div class="terminal">
+            <div class="terminal-bar"><span class="dot red"></span><span class="dot yellow"></span><span
+                class="dot green"></span><span class="terminal-title">bash — user@debian</span></div>
+            <pre><span class="prompt">user@debian:~$</span> ps aux | grep nginx
+www-data  4821  0.3  1.1 104568 11652 ?  Ssl  10:12  0:04 nginx: master process
+<span class="prompt">user@debian:~$</span> kill 4821
+<span class="prompt">user@debian:~$</span> ps aux | grep nginx
+<span class="dim">(no output — nginx terminated gracefully)</span></pre>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">kill -9 &lt;PID&gt;</div>
+          <p class="cmd-desc">Force-kill a stubborn process (SIGKILL — cannot be caught or ignored)</p>
+          <div class="snippet">
+            <code>kill -9 4821</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+          <div class="terminal">
+            <div class="terminal-bar"><span class="dot red"></span><span class="dot yellow"></span><span
+                class="dot green"></span><span class="terminal-title">bash — user@debian</span></div>
+            <pre><span class="prompt">user@debian:~$</span> kill 4821
+<span class="prompt">user@debian:~$</span> ps -p 4821
+  PID TTY          TIME CMD
+ 4821 pts/0    00:02:15 stuck-app
+<span class="dim"># Process ignored SIGTERM — force kill it:</span>
+<span class="prompt">user@debian:~$</span> kill -9 4821
+<span class="prompt">user@debian:~$</span> ps -p 4821
+<span class="dim">(no output — process destroyed)</span></pre>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">jobs, bg, fg</div>
+          <p class="cmd-desc">Manage background/suspended jobs in your shell</p>
+          <div class="snippet">
+            <code>jobs &amp;&amp; bg %1 &amp;&amp; fg %1</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== FILES & NAVIGATION ==================== -->
+      <section id="files-navigation" class="section">
+        <h2 class="section-title"><code>Files &amp; Navigation</code></h2>
+        <p class="section-sub">Move around the filesystem and manage files (careful: no trash bin here).</p>
+
+        <div class="cmd-block">
+          <div class="cmd-name">pwd</div>
+          <p class="cmd-desc">Print current directory</p>
+          <div class="snippet">
+            <code>pwd</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">ls</div>
+          <p class="cmd-desc">List files (ls -la for details and hidden files)</p>
+          <div class="snippet">
+            <code>ls -la</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">cd &lt;dir&gt;</div>
+          <p class="cmd-desc">Change directory (cd .. up one level, cd ~ home)</p>
+          <div class="snippet">
+            <code>cd /var/log</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">cp source dest</div>
+          <p class="cmd-desc">Copy</p>
+          <div class="snippet">
+            <code>cp report.txt backup.txt</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">mv source dest</div>
+          <p class="cmd-desc">Move or rename</p>
+          <div class="snippet">
+            <code>mv draft.txt final.txt</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">rm file</div>
+          <p class="cmd-desc">Delete (rm -r dir for directories — careful, no trash bin!)</p>
+          <div class="snippet">
+            <code>rm -r old-folder</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">mkdir &lt;dir&gt;</div>
+          <p class="cmd-desc">Create a directory</p>
+          <div class="snippet">
+            <code>mkdir projects</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">touch file</div>
+          <p class="cmd-desc">Create an empty file / update timestamp</p>
+          <div class="snippet">
+            <code>touch notes.md</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEWING & EDITING TEXT ==================== -->
+      <section id="viewing-text" class="section">
+        <h2 class="section-title"><code>Viewing &amp; Editing Text</code></h2>
+        <p class="section-sub">Read files quickly, follow logs live, or open an editor.</p>
+
+        <div class="cmd-block">
+          <div class="cmd-name">cat file</div>
+          <p class="cmd-desc">Print file contents</p>
+          <div class="snippet">
+            <code>cat ~/.bashrc</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">less file</div>
+          <p class="cmd-desc">Scroll through a file (quit with q)</p>
+          <div class="snippet">
+            <code>less /var/log/syslog</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">head -n 20 file / tail -n 20 file</div>
+          <p class="cmd-desc">First/last lines (tail -f follows a log live)</p>
+          <div class="snippet">
+            <code>tail -f /var/log/syslog</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">nano file / vim file</div>
+          <p class="cmd-desc">Edit a file</p>
+          <div class="snippet">
+            <code>nano config.yml</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PERMISSIONS & OWNERSHIP ==================== -->
+      <section id="permissions" class="section">
+        <h2 class="section-title"><code>Permissions &amp; Ownership</code></h2>
+        <p class="section-sub">Who can read, write and execute — and who owns the file.</p>
+
+        <div class="cmd-block">
+          <div class="cmd-name">chmod +x script.sh</div>
+          <p class="cmd-desc">Make a file executable</p>
+          <div class="snippet">
+            <code>chmod +x script.sh</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">chmod 644 file</div>
+          <p class="cmd-desc">Set permissions numerically</p>
+          <div class="snippet">
+            <code>chmod 644 index.html</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">chown user:user file</div>
+          <p class="cmd-desc">Change ownership (usually with sudo)</p>
+          <div class="snippet">
+            <code>sudo chown www-data:www-data index.html</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SYSTEM INFO & DISK ==================== -->
+      <section id="system-info" class="section">
+        <h2 class="section-title"><code>System Info &amp; Disk</code></h2>
+        <p class="section-sub">How much space, how much RAM, how long up.</p>
+
+        <div class="cmd-block">
+          <div class="cmd-name">df -h</div>
+          <p class="cmd-desc">Disk space usage</p>
+          <div class="snippet">
+            <code>df -h</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">du -sh &lt;dir&gt;</div>
+          <p class="cmd-desc">Size of a directory</p>
+          <div class="snippet">
+            <code>du -sh ~/Documents</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+          <div class="terminal">
+            <div class="terminal-bar"><span class="dot red"></span><span class="dot yellow"></span><span
+                class="dot green"></span><span class="terminal-title">bash — user@debian</span></div>
+            <pre><span class="prompt">user@debian:~$</span> du -sh ~/Documents
+4.2G    /home/user/Documents
+<span class="prompt">user@debian:~$</span> du -sh ~/Downloads /var/log
+<span class="hl">1.7G    /home/user/Downloads
+256M    /var/log</span></pre>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">free -h</div>
+          <p class="cmd-desc">RAM usage</p>
+          <div class="snippet">
+            <code>free -h</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">uname -a</div>
+          <p class="cmd-desc">Kernel/system info</p>
+          <div class="snippet">
+            <code>uname -a</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">uptime</div>
+          <p class="cmd-desc">How long the system has been running</p>
+          <div class="snippet">
+            <code>uptime</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== NETWORKING ==================== -->
+      <section id="networking" class="section">
+        <h2 class="section-title"><code>Networking (basics)</code></h2>
+        <p class="section-sub">Test connectivity, inspect interfaces and open ports, fetch URLs.</p>
+
+        <div class="cmd-block">
+          <div class="cmd-name">ping host</div>
+          <p class="cmd-desc">Test connectivity</p>
+          <div class="snippet">
+            <code>ping -c 4 example.com</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">ip a</div>
+          <p class="cmd-desc">Show network interfaces and IPs</p>
+          <div class="snippet">
+            <code>ip a</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">curl &lt;url&gt;</div>
+          <p class="cmd-desc">Fetch a URL / test an endpoint</p>
+          <div class="snippet">
+            <code>curl -I https://example.com</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+          <div class="terminal">
+            <div class="terminal-bar"><span class="dot red"></span><span class="dot yellow"></span><span
+                class="dot green"></span><span class="terminal-title">bash — user@debian</span></div>
+            <pre><span class="prompt">user@debian:~$</span> curl -I https://example.com
+HTTP/2 200
+<span class="hl">content-type: text/html; charset=UTF-8</span>
+cache-control: max-age=604800
+content-length: 1256
+date: Fri, 27 Nov 2026 12:30:04 GMT
+expires: Fri, 04 Dec 2026 12:30:04 GMT</pre>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">ss -tuln</div>
+          <p class="cmd-desc">List listening ports</p>
+          <div class="snippet">
+            <code>ss -tuln</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MISC / POWER USER ==================== -->
+      <section id="misc" class="section">
+        <h2 class="section-title"><code>Misc / Power User</code></h2>
+        <p class="section-sub">Search, automate, read the manual and manage services.</p>
+
+        <div class="cmd-block">
+          <div class="cmd-name">grep pattern file</div>
+          <p class="cmd-desc">Search text inside files (grep -r for recursive)</p>
+          <div class="snippet">
+            <code>grep -rn &quot;TODO&quot; ./src</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">find . -name "*.log"</div>
+          <p class="cmd-desc">Find files by name</p>
+          <div class="snippet">
+            <code>find . -name &quot;*.log&quot;</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">man &lt;command&gt;</div>
+          <p class="cmd-desc">The manual (e.g. man rm) — your best friend</p>
+          <div class="snippet">
+            <code>man rm</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+          <div class="terminal">
+            <div class="terminal-bar"><span class="dot red"></span><span class="dot yellow"></span><span
+                class="dot green"></span><span class="terminal-title">bash — user@debian</span></div>
+            <pre><span class="prompt">user@debian:~$</span> man rm
+RM(1)                            User Commands                            RM(1)
+
+NAME
+       rm - remove files or directories
+
+SYNOPSIS
+       rm [OPTION]... [FILE]...
+
+DESCRIPTION
+       This manual page documents the GNU version of rm.  rm removes each
+       specified file. By default, it does not remove directories.
+
+       -f, --force
+              ignore nonexistent files and arguments, never prompt
+       -r, -R, --recursive
+              remove directories and their contents recursively
+<span class="dim">Manual page rm(1) line 1 (press h for help or q to quit)</span></pre>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">history</div>
+          <p class="cmd-desc">Show command history</p>
+          <div class="snippet">
+            <code>history | tail -n 10</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">sudo systemctl status &lt;service&gt;</div>
+          <p class="cmd-desc">Check a service; also start, stop, restart, enable</p>
+          <div class="snippet">
+            <code>sudo systemctl status nginx</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+          <div class="terminal">
+            <div class="terminal-bar"><span class="dot red"></span><span class="dot yellow"></span><span
+                class="dot green"></span><span class="terminal-title">bash — user@debian</span></div>
+            <pre><span class="prompt">user@debian:~$</span> sudo systemctl status nginx
+● nginx.service - A high performance web server and a reverse proxy server
+     Loaded: loaded (/lib/systemd/system/nginx.service; <span class="hl">enabled</span>; preset: enabled)
+     Active: <span class="hl">active (running)</span> since Fri 2026-11-27 09:15:22 CET; 3h 22min ago
+       Docs: man:nginx(8)
+    Process: 1203 ExecStartPre=/usr/sbin/nginx -t -q (code=exited, status=0/SUCCESS)
+   Main PID: 1210 (nginx)
+      Tasks: 3 (limit: 4915)
+     Memory: 8.5M
+        CPU: 340ms
+     CGroup: /system.slice/nginx.service
+             ├─1210 nginx: master process /usr/sbin/nginx
+             ├─1211 nginx: worker process
+             └─1212 nginx: worker process
+
+<span class="dim"># Also useful:</span>
+sudo systemctl start nginx
+sudo systemctl stop nginx
+sudo systemctl restart nginx
+sudo systemctl enable nginx</pre>
+          </div>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-name">tar -xzvf / -czvf</div>
+          <p class="cmd-desc">Extract (-xzvf) or compress (-czvf) a .tar.gz archive</p>
+          <div class="snippet">
+            <code>tar -xzvf archive.tar.gz</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+          <div class="snippet">
+            <code>tar -czvf archive.tar.gz dir/</code>
+            <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-logo text-center">
+        <span class="logo-word"><code>&lt; gabriel /  &gt;</code></span>
+      </div>
+      <div class="quick-contact justify-content-center">
+        <a class="contact-icon" href="https://github.com/gabriele-1" target="_blank" rel="noopener" aria-label="Signal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24">
+            <path
+              d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.67C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+          </svg>
+        </a>
+        <a class="contact-icon"
+          href="https://signal.me/#eu/umScF4R81DI46P7nRkqULTys4mCJ_ocwgmfcbQ2iwj3V-EkYwYFPoIeGlSM0sj4B" target="_blank"
+          rel="noopener" aria-label="Signal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24">
+            <path
+              d="M12 2C6.48 2 2 5.94 2 10.8c0 2.63 1.32 4.99 3.4 6.62-.14.9-.52 2.32-1.4 3.58 0 0 2.16-.36 4.06-1.62.19-.13.44-.16.66-.09 1.02.31 2.12.48 3.28.48 5.52 0 10-3.96 10-8.97S17.52 2 12 2zm-4.5 10.25a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm4.5 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm4.5 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z" />
+          </svg>
+        </a>
+        <a class="contact-icon" href="mailto:gabriel.sincere388@passmail.net" aria-label="Correo electrónico">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24">
+            <path
+              d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 4.76-8-4.76V6.5l8 4.75 8-4.75v1.74z" />
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="assets/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function copyCmd(btn) {
+      const code = btn.parentElement.querySelector("code").innerText;
+      const done = () => {
+        btn.textContent = "Copied!";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = "Copy";
+          btn.classList.remove("copied");
+        }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done).catch(() => fallbackCopy(code, done));
+      } else {
+        fallbackCopy(code, done);
+      }
+    }
+
+    function fallbackCopy(text, done) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {document.execCommand("copy");} catch (e) { }
+      document.body.removeChild(ta);
+      done();
+    }
+  </script>
+</body>
+
+</html>

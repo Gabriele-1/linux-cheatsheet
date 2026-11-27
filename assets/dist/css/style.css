@@ -1,0 +1,715 @@
+:root {
+  /* Accent — teal-green (Proton-inspired, minimal) */
+  --accent: #2fa08c;
+
+  /* Neutral blue-grey palette (the only one allowed) */
+  --bg: #101418;
+  --surface: #171c21;
+  --inset: #0c1013;
+  --border: #27303a;
+  --surface-alt: #1e252c;
+  --border-strong: #38434e;
+  --text-soft: #b8c2cb;
+  --text-chip: #9fb0b6;
+  --link: #7ec9b6;
+  --text-main: #e9edef;
+
+  /* Code tags — red tones */
+  --code-accent: #ff6f61;
+  --code-strong: #e2503f;
+
+  /* Table Bootstrap */
+  --bs-table-bg: var(--surface);
+  --bs-table-border-color: var(--border);
+}
+
+/* ---------------- Base ---------------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  font-family: 'Inter', sans-serif;
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+code, .chip, .mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* All <code> tags render in red tones */
+code {
+  color: var(--code-accent);
+}
+
+/* Red terminal-style headings, previously inline-styled */
+.code-heading {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--code-accent);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: .5rem;
+}
+.code-heading-lg {
+  font-size: 1.5rem;
+  display: block;
+  text-align: center;
+}
+.code-footer {
+  display: block;
+  text-align: center;
+  font-size: 1rem;
+}
+
+/* Compensates the fixed navbar for anchor jumps */
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+/* ---------------- Links ---------------- */
+a {
+  color: var(--link);
+  text-decoration: none;
+  transition: color .15s ease;
+}
+a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* ---------------- Navbar ---------------- */
+.site-nav {
+  background: rgba(16, 20, 24, .78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar-brand { gap: .5rem; }
+
+.logo-mark { flex-shrink: 0; }
+
+.logo-word {
+  font-weight: 600;
+  color: var(--text-main);
+  letter-spacing: -.01em;
+}
+.logo-word em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.site-nav .nav-link {
+  color: var(--text-soft);
+  font-weight: 500;
+}
+.site-nav .nav-link:hover,
+.site-nav .nav-link:focus {
+  color: var(--accent);
+}
+
+/* Monochrome toggler consistent with the palette */
+.navbar-toggler {
+  border-color: var(--border-strong);
+}
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='%23b8c2cb' stroke-width='2' stroke-linecap='round' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+/* ---------------- Language switch ---------------- */
+.lang-switch {
+  display: flex;
+  gap: .35rem;
+  align-items: center;
+}
+.lang-switch .lang-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--text-chip);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-strong);
+  border-radius: .4rem;
+  padding: .2rem .55rem;
+  transition: color .15s ease, border-color .15s ease;
+}
+.lang-switch .lang-pill:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  text-decoration: none;
+}
+.lang-switch .lang-pill.active {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ---------------- Hero ---------------- */
+.hero {
+  background: radial-gradient(ellipse at top, rgba(47, 160, 140, .22), transparent 60%), var(--bg);
+  padding: 4rem 0 3rem;
+}
+
+.hero-inner {
+  max-width: 1100px;
+  margin-inline: auto;
+  text-align: center;
+  padding-top: 4.5rem; /* space for the fixed navbar */
+}
+
+.hero h1 {
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: var(--text-main);
+}
+
+.hero-sub {
+  color: var(--text-soft);
+  font-size: 1.125rem;
+  max-width: 640px;
+  margin: 1rem auto 2rem;
+}
+
+.trust-line {
+  margin-top: 1.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .82rem;
+  color: var(--text-chip);
+}
+
+/* ---------------- Buttons ---------------- */
+.btn-accent {
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid var(--accent);
+  font-weight: 600;
+}
+.btn-accent:hover {
+  background: var(--accent);
+  color: #fff;
+  opacity: .88;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-soft);
+  border: 1px solid var(--border-strong);
+  font-weight: 600;
+}
+.btn-ghost:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ---------------- Sections ---------------- */
+.section {
+  padding: 4rem 0;
+}
+
+.container,
+.faq-container,
+.contact-container {
+  max-width: 1100px;
+}
+
+.section-title {
+  border-left: 4px solid var(--accent);
+  padding-left: .75rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  margin-bottom: 2.5rem;
+  color: var(--text-main);
+}
+
+/* ---------------- Cards ---------------- */
+.card-custom {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: .9rem;
+  height: 100%;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  transition: transform .15s ease, border-color .15s ease;
+}
+.card-custom:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.card-custom h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-main);
+  padding-bottom: .75rem;
+  margin-bottom: .75rem;
+  border-bottom: 1px solid var(--border); /* transparent header, bottom border only */
+}
+
+.card-custom p {
+  color: var(--text-soft);
+  font-size: .95rem;
+}
+
+/* Price cards */
+.price {
+  font-size: 1rem;
+  color: var(--text-soft);
+}
+.price strong {
+  font-size: 1.75rem;
+  color: var(--text-main);
+}
+
+.feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+  flex-grow: 1;
+}
+.feature-list li {
+  position: relative;
+  padding-left: 1.1rem;
+  margin-bottom: .5rem;
+  color: var(--text-soft);
+  font-size: .92rem;
+}
+.feature-list li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.price-card.highlighted {
+  border-color: var(--accent);
+}
+
+.badge-chip {
+  display: inline-block;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-strong);
+  border-radius: .4rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .78rem;
+  color: var(--text-chip);
+  padding: .15rem .5rem;
+  margin-bottom: .5rem;
+}
+
+.note {
+  margin-top: 1.5rem;
+  font-size: .9rem;
+  color: var(--text-chip);
+}
+
+/* ---------------- How it works ---------------- */
+.step {
+  text-align: left;
+}
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--border-strong);
+  border-radius: .4rem;
+  background: var(--surface-alt);
+  color: var(--text-chip);
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+.step h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+.step p {
+  color: var(--text-soft);
+  font-size: .95rem;
+}
+
+/* ---------------- Tech icon grid ---------------- */
+.tech-item h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+.tech-item img {
+  filter: grayscale(0%);
+}
+
+/* ---------------- Service chips ---------------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+.chip {
+  background: var(--surface-alt);
+  border: 1px solid var(--border-strong);
+  border-radius: .4rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .78rem;
+  color: var(--text-chip);
+  padding: .35rem .7rem;
+}
+
+.text-block p {
+  color: var(--text-soft);
+  line-height: 1.7;
+  max-width: 760px;
+}
+.text-block strong {
+  color: var(--text-main);
+}
+
+/* Small extra section (after the icons) */
+.extra-note {
+  color: var(--text-soft);
+  max-width: 760px;
+  line-height: 1.7;
+}
+
+/* ---------------- FAQ (accordion) ---------------- */
+.accordion {
+  --bs-accordion-bg: var(--surface);
+  --bs-accordion-border-color: var(--border);
+  --bs-accordion-btn-bg: var(--surface);
+  --bs-accordion-btn-color: var(--text-main);
+  --bs-accordion-active-bg: var(--surface);
+  --bs-accordion-active-color: var(--accent);
+  --bs-accordion-btn-focus-box-shadow: none;
+  --bs-accordion-btn-focus-border-color: var(--border-strong);
+}
+.accordion-button {
+  font-weight: 600;
+}
+.accordion-button:not(.collapsed) {
+  box-shadow: none;
+}
+.accordion-body {
+  color: var(--text-soft);
+  font-size: .95rem;
+  line-height: 1.65;
+}
+
+/* ---------------- Contact form ---------------- */
+.contact-intro {
+  color: var(--text-soft);
+  margin-bottom: 2rem;
+}
+
+.form-label {
+  color: var(--text-soft);
+  font-weight: 500;
+  font-size: .92rem;
+}
+
+.form-control,
+.form-select {
+  background: var(--inset);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  border-radius: .5rem;
+}
+.form-control:focus,
+.form-select:focus {
+  background: var(--inset);
+  border-color: var(--accent);
+  color: var(--text-main);
+  box-shadow: none;
+}
+.form-control::placeholder {
+  color: var(--text-chip);
+  opacity: .6;
+}
+
+/* ---------------- Contact strip (Signal + email) ---------------- */
+.contact-methods {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+.contact-method {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: .9rem;
+  padding: 1rem 1.5rem;
+  transition: border-color .15s ease, transform .15s ease;
+}
+.contact-method:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.contact-method .contact-label {
+  font-size: .8rem;
+  color: var(--text-chip);
+  display: block;
+}
+.contact-method .contact-value {
+  color: var(--text-main);
+  font-weight: 600;
+}
+.contact-method:hover .contact-value {
+  color: var(--accent);
+}
+
+/* ---------------- Footer ---------------- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 3rem 0 2.5rem;
+  margin-top: 2rem;
+}
+
+.footer-logo { margin-bottom: 1.5rem; }
+.footer-logo .logo-word { font-size: .95rem; }
+
+.quick-contact {
+  display: flex;
+  justify-content: center;
+  gap: .9rem;
+  margin-bottom: 2rem;
+}
+.contact-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-strong);
+  transition: border-color .15s ease, transform .15s ease;
+}
+.contact-icon svg {
+  fill: var(--text-soft);
+}
+.contact-icon:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.contact-icon:hover svg { fill: var(--accent); }
+
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem;
+}
+.copyright {
+  font-size: .8rem;
+  color: var(--text-chip);
+  margin: 0;
+  opacity: .75;
+}
+.footer-links {
+  font-size: .8rem;
+  color: var(--text-chip);
+}
+.footer-links a { color: var(--link); }
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 767.98px) {
+  .section { padding: 3rem 0; }
+  .hero { padding: 3rem 0 2.5rem; }
+  .hero-inner { padding-top: 5rem; }
+  .contact-methods { flex-direction: column; align-items: stretch; }
+  .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+ /* ===== Extra styles for the cheat sheet page ===== */
+
+    section[id],
+    div[id].section {
+      scroll-margin-top: 130px;
+    }
+
+    /* Section subtitle (short description under each section-title) */
+    .section-sub {
+      color: var(--bs-secondary-color, #9aa3b5);
+      font-size: .95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Command item: name + description + snippet (+ terminal) */
+    .cmd-block {
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(255, 255, 255, .09);
+      border-radius: .65rem;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cmd-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .cmd-desc {
+      color: var(--bs-secondary-color, #9aa3b5);
+      font-size: .9rem;
+      margin: .2rem 0 .75rem;
+    }
+
+    /* Copyable snippet */
+    .snippet {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      background: rgba(0, 0, 0, .35);
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: .5rem;
+      padding: .55rem .75rem;
+    }
+
+    .snippet code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .88rem;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin: 0;
+    }
+
+    .copy-btn {
+      margin-left: auto;
+      flex-shrink: 0;
+      border: 1px solid rgba(109, 74, 255, .6);
+      background: rgba(109, 74, 255, .15);
+      color: #a58bff;
+      border-radius: .4rem;
+      padding: .25rem .7rem;
+      font-size: .75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+
+    .copy-btn:hover {
+      background: rgba(109, 74, 255, .35);
+      color: #fff;
+    }
+
+    .copy-btn.copied {
+      background: rgba(61, 220, 132, .25);
+      border-color: #3ddc84;
+      color: #3ddc84;
+    }
+
+    /* Terminal window */
+    .terminal {
+      margin-top: .9rem;
+      border-radius: .55rem;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .12);
+    }
+
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      background: rgba(255, 255, 255, .08);
+      padding: .45rem .85rem;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .dot.red {
+      background: #ff5f57;
+    }
+
+    .dot.yellow {
+      background: #febc2e;
+    }
+
+    .dot.green {
+      background: #28c840;
+    }
+
+    .terminal-title {
+      margin-left: .5rem;
+      font-size: .72rem;
+      color: var(--bs-secondary-color, #9aa3b5);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .terminal pre {
+      margin: 0;
+      padding: .9rem 1rem;
+      background: #0b0e14;
+      color: #d4d8e3;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .82rem;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+
+    .terminal .prompt {
+      color: #3ddc84;
+    }
+
+    .terminal .hl {
+      color: #ffd866;
+      font-weight: 600;
+    }
+
+    .terminal .err {
+      color: #ff6b6b;
+    }
+
+    .terminal .dim {
+      color: #7a8399;
+    }
+
+    /* On-this-page quick nav (sticky under the navbar) */
+    .toc-nav {
+      position: sticky;
+      top: 64px;
+      z-index: 1020;
+      background: rgba(11, 14, 20, .85);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+      padding: .55rem 0;
+    }
+
+    .toc-nav .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+      justify-content: center;
+    }
+
+    .toc-nav a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .78rem;
+      color: var(--bs-secondary-color, #9aa3b5);
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 2rem;
+      padding: .22rem .8rem;
+      transition: color .2s, border-color .2s;
+    }
+
+    .toc-nav a:hover {
+      color: #a58bff;
+      border-color: rgba(109, 74, 255, .6);
+    }
